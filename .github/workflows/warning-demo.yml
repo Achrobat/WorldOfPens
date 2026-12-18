@@ -1,0 +1,13 @@
+name: Warning demo
+on: pull_request
+permissions: {}
+jobs:
+  warning-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Emit example warning
+        run: echo '::warning title=Example warning::This is a demonstration warning'
+  guaranteed-failure:
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
