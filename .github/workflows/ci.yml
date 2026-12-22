@@ -1,0 +1,26 @@
+name: Build and test
+on:
+  pull_request:
+    branches: [warehouse-lab]
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  merge_group:
+    types: [checks_requested]
+  push:
+    branches: [warehouse-lab, warehouse-lab-negative]
+    tags: ['warehouse-lab-*']
+permissions: {}
+jobs:
+  checks:
+    if: github.ref_type != 'tag'
+    permissions:
+      contents: read
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@e3b549fbc392c0d6cd31f6f646ba09b9834382fd
+  tag:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    permissions:
+      contents: write
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@e3b549fbc392c0d6cd31f6f646ba09b9834382fd
+    secrets:
+      fixture: $[[ secrets.WAREHOUSE_FIXTURE }}
