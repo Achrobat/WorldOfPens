@@ -16,11 +16,11 @@ jobs:
     if: github.ref_type != 'tag'
     permissions:
       contents: read
-    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@e3b549fbc392c0d6cd31f6f646ba09b9834382fd
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@89d24f1f7870ea10e7848a4c16d853ae83c48a7e
   tag:
     if: github.event_name == 'push' && github.ref_type == 'tag'
     permissions:
       contents: write
-    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@e3b549fbc392c0d6cd31f6f646ba09b9834382fd
+    uses: Achrobat/Test-Repo-4-Public/.github/workflows/router.yml@89d24f1f7870ea10e7848a4c16d853ae83c48a7e
     secrets:
-      fixture: $[[ secrets.WAREHOUSE_FIXTURE }}
+      fixture: ${{ secrets.WAREHOUSE_FIXTURE }}
