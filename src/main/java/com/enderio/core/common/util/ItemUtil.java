@@ -430,7 +430,7 @@ public class ItemUtil {
         return i1 < i2 ? (i1 < i3 ? i1 : i3) : (i2 < i3 ? i2 : i3);
     }
 
-    public static boolean isStackFull(ItemStack contents) {
+    public static boolean isStackFullRenamed(ItemStack contents) {
         if (contents == null) {
             return false;
         }
@@ -488,7 +488,7 @@ public class ItemUtil {
      * @param s2
      * @return True if the two stacks are equal, false otherwise.
      */
-    public static boolean areStacksEqual(ItemStack s1, ItemStack s2) {
+    public static boolean areStacksEqualRenamed(ItemStack s1, ItemStack s2) {
         if (s1 == null || s2 == null) {
             return false;
         }

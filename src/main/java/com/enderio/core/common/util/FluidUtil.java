@@ -110,7 +110,7 @@ public class FluidUtil {
         return null;
     }
 
-    public static boolean doPull(IFluidHandler into, ForgeDirection fromDir, int maxVolume) {
+    public static boolean doPullRenamed(IFluidHandler into, ForgeDirection fromDir, int maxVolume) {
         TileEntity te = (TileEntity) into;
         BlockCoord loc = new BlockCoord(te).getLocation(fromDir);
         IFluidHandler target = FluidUtil.getFluidHandler(te.getWorldObj(), loc);

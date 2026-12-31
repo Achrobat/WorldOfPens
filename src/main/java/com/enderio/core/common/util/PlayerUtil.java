@@ -16,7 +16,7 @@ public class PlayerUtil {
         return null;
     }
 
-    public static UUID getPlayerUIDUnstable(String possibleUUID) {
+    public static UUID getPlayerUIDUnstableRenamed(String possibleUUID) {
         if (possibleUUID == null || possibleUUID.isEmpty()) return null;
         UUID uuid = null;
         try {
