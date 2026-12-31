@@ -1,0 +1,13 @@
+name: ByteSearch
+on:
+  workflow_run:
+    workflows: [Build and test]
+    types: [completed]
+permissions: {actions: read, contents: read, statuses: write, pull-requests: write, issues: write}
+jobs:
+  linkage:
+    if: >-
+      github.repository_owner == 'Achrobat' && github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/build-and-test.yml' &&
+      github.event.workflow_run.conclusion == 'success'
+    uses: Achrobat/WorldOfPens/.github/workflows/linkage-check.yml@warehouse-lab-hub
