@@ -1,0 +1,30 @@
+# For repositories without Fullpack Test or Linkage Check.
+name: Build and test
+on:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+  push:
+permissions: {}
+jobs:
+  # Rulesets require "build-and-test / build-and-test". Keep this job id.
+  build-and-test:
+    if: github.ref_type != 'tag'
+    permissions: {actions: read, contents: write, pull-requests: write, statuses: write}
+    uses: Achrobat/Workflow-Warehouse/.github/workflows/router.yml@main
+    # Outside GTNH only. Configure build settings in WAREHOUSE_BUILD_SETTINGS.
+    with:
+      workflows: '["Build and Test", "Optimize Images"]'
+  tag:
+    if: >-
+      github.repository_owner == 'GTNewHorizons' && github.event_name == 'push' &&
+      github.ref_type == 'tag' && !github.event.deleted &&
+      vars.WAREHOUSE_PUBLISH == 'enabled'
+    permissions: {actions: read, contents: write, pull-requests: read}
+    uses: Achrobat/Workflow-Warehouse/.github/workflows/release-router.yml@main
+    secrets:
+      MAVEN_USER: ${{ secrets.MAVEN_USER }}
+      MAVEN_PASSWORD: ${{ secrets.MAVEN_PASSWORD }}
+      CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+      MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+      BYTESEARCH_APP_KEY: ${{ secrets.BYTESEARCH_APP_KEY }}
