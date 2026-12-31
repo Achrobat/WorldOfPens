@@ -430,8 +430,7 @@ public class ItemUtil {
         return i1 < i2 ? (i1 < i3 ? i1 : i3) : (i2 < i3 ? i2 : i3);
     }
 
-    public   static boolean isStackFull( ItemStack contents )
-  {
+    public static boolean isStackFull(ItemStack contents) {
         if (contents == null) {
             return false;
         }
