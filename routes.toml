@@ -3,3 +3,6 @@ enable = ["build", "images", "release", "labels", "gate", "daily", "rebuild", "l
 build.timeout = 150
 build.external-deps-inclusion = true
 build.merge_group = true
+
+["Achrobat/Test-Repo-4-Public"]
+enable = ["build"]
