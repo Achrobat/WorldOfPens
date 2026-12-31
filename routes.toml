@@ -1,0 +1,5 @@
+["Achrobat/WorldOfPens"]
+enable = ["build", "images", "release", "labels", "gate", "daily", "rebuild", "linkage"]
+build.timeout = 150
+build.external-deps-inclusion = true
+build.merge_group = true

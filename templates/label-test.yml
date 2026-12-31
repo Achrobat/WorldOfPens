@@ -1,0 +1,23 @@
+name: Label Test
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled, ready_for_review]
+  workflow_run:
+    workflows: [Label Test Review Refresh]
+    types: [completed]
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  actions: write
+  statuses: write
+jobs:
+  label-test:
+    # Rulesets require "label-test / label-test". Skipping merge queue runs here would report only "label-test",
+    # so the called workflow skips them instead.
+    if: github.repository_owner == 'Achrobat'
+    uses: Achrobat/WorldOfPens/.github/workflows/label-test.yml@warehouse-lab-hub
+    secrets:
+      LABEL_SYNC_APP_PRIVATE_KEY: ${{ github.event_name == 'pull_request_target' && secrets.LABEL_SYNC_APP_PRIVATE_KEY || '' }}
