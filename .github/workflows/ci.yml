@@ -1,24 +1,23 @@
-# Everything except the build, so a failure here never looks like a failed build to the post-build checks.
-name: Other checks
+# For repositories without Fullpack Test.
+name: Build and test
 on:
   pull_request:
     branches: [master, main, "release/**"]
+  merge_group:
+    types: [checks_requested]
   push:
     branches: [master, main, "release/**"]
     tags: ["*"]
 permissions: {}
 jobs:
-  checks:
+  # Rulesets require "build-and-test / build-and-test". Keep this job id.
+  build-and-test:
     if: github.ref_type != 'tag'
     permissions: {actions: read, contents: write, pull-requests: write, statuses: write}
     uses: Achrobat/WorldOfPens/.github/workflows/router.yml@warehouse-lab-hub
-    with:
-      scope: extras
-  # Fullpack Test only. Rulesets require "check-required-prs / check-required-prs". Keep this job id.
-  check-required-prs:
-    if: github.event_name == 'pull_request'
-    permissions: {actions: read, contents: read, pull-requests: read}
-    uses: Achrobat/WorldOfPens/.github/workflows/gate-by-required.yml@warehouse-lab-hub
+    # Outside GTNH only. Configure build settings in WAREHOUSE_BUILD_SETTINGS.
+    # with:
+    #   workflows: '["Build and Test", "Optimize Images"]'
   tag:
     if: >-
       github.repository_owner == 'Achrobat' && github.event_name == 'push' &&
